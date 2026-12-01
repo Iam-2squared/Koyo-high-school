@@ -10,33 +10,39 @@
 </style>
 </head>
 <body>
-<svg id="map" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 650" role="img" aria-label="向陽高校の航空写真を参考にした概略平面図。測量図ではありません。ドラッグで移動、ピンチまたはスクロールで拡大縮小。">
+<svg id="map" xmlns="http://www.w3.org/2000/svg" viewBox="34 -12 1032 936" role="img" aria-label="向陽高校の航空写真を参考にした概略平面図。測量図ではありません。ドラッグで移動、ピンチまたはスクロールで拡大縮小。">
 <title>向陽高校・概略平面配置</title>
-<desc>航空写真から目視で簡略化した敷地と主要建物の外形。実測座標ではなく、植栽や入口の詳細は含めない。座標は将来の立体化用の暫定ローカル単位。</desc>
+<desc>航空写真の建物の屋根輪郭を個別に目視トレースした敷地と主要建物の外形。実測座標ではなく、植栽や入口の詳細は含めない。座標は将来の立体化用の暫定ローカル単位。</desc>
 <!-- The drawing is original vector geometry, not an aerial photograph or photographic texture. -->
-<g id="site" transform="translate(18 -480)">
-<polygon id="campus" points="57,606 658,501 681,996 80,1062" fill="#d5d5cd" stroke="#a1a9a4" stroke-width="1.8"/>
-<polygon id="field" points="63,615 351,565 402,1032 83,1054" fill="#899d85" stroke="#71876d" stroke-width="1.5"/>
-<polygon id="upper-field" points="65,616 350,568 365,713 74,749" fill="#81977d" opacity=".68"/>
-<path d="M74 749 L365 713" stroke="#a9b9a2" stroke-width="1.6" fill="none"/>
-<polygon id="north-large-roof" class="roof" points="379,568 553,538 589,651 409,681"/>
-<polygon class="roof" points="396,571 541,546 568,642 424,666" fill="#e8ebeb"/>
-<polygon id="north-wing" class="roof" points="395,711 439,704 436,692 514,679 517,690 595,677 610,738 417,771"/>
-<polygon id="middle-wing" class="roof" points="399,837 441,830 440,818 482,811 486,824 535,815 532,801 569,795 573,810 635,800 647,850 414,888"/>
-<polygon id="south-wing" class="roof" points="414,942 466,933 463,919 497,915 501,925 537,920 535,909 569,905 573,916 622,908 634,968 422,1001"/>
-<polygon id="court-north" class="yard" points="431,775 551,753 555,801 439,820"/>
-<polygon id="court-south" class="yard" points="445,887 566,865 574,909 454,934"/>
-<path d="M431 771L441 831 M553 746L567 813 M444 880L453 939 M569 863L579 919" fill="none" stroke="#b9cad0" stroke-width="8"/>
+<g id="site">
+<!-- Original vector sketch traced by eye from the supplied aerial reference; not surveyed geometry. -->
+<polygon id="campus" points="77,146 1017,22 1022,777 124,884" fill="#d9d8d0" stroke="#a2aba5" stroke-width="2"/>
+<polygon id="field" points="90,208 502,143 593,820 124,868" fill="#8f9f84" stroke="#788b70" stroke-width="2"/>
+<polygon id="upper-field" points="90,208 502,143 530,340 103,389" fill="#83967b"/>
+<path d="M103 389L530 340" stroke="#acb9a0" stroke-width="3" fill="none"/>
+<!-- Large northern roof: distinguish the visible outer ledge and inner roof without inventing heights. -->
+<polygon id="north-large-roof" class="roof" points="553,126 844,82 899,267 582,308"/>
+<polygon id="north-roof-inner" points="627,125 824,95 854,249 657,279" fill="#e7eaeb" stroke="#aab2b4" stroke-width="1.5"/>
+<polygon id="north-wing" class="roof" points="570,359 620,349 614,323 669,315 674,347 779,328 781,303 833,294 840,322 904,312 920,383 583,431"/>
+<polygon id="middle-wing" class="roof" points="599,540 654,529 657,499 710,491 715,519 791,506 790,475 838,469 846,498 955,480 969,548 608,601"/>
+<polygon id="south-wing" class="roof" points="621,698 681,686 680,653 730,645 737,668 891,644 898,657 939,649 951,721 632,770"/>
+<!-- Courtyards and visible covered links, represented only as broad exterior shapes. -->
+<polygon id="court-north" class="yard" points="664,424 820,401 836,469 790,476 792,505 714,518 710,490 659,498"/>
+<polygon id="court-south" class="yard" points="674,594 849,570 860,646 735,666 730,644 680,652"/>
+<polygon class="joint" points="632,424 648,422 661,531 645,534"/>
+<polygon class="joint" points="820,396 837,393 855,499 839,501"/>
+<polygon class="joint" points="658,594 676,591 687,694 671,697"/>
+<polygon class="joint" points="850,567 866,565 881,657 865,661"/>
 </g>
 </svg>
 <script>
 (() => {
 const svg=document.getElementById('map');
-const home={x:0,y:0,w:720,h:650};let v={...home};
+const home={x:34,y:-12,w:1032,h:936};let v={...home};
 const pts=new Map();
 function apply(){svg.setAttribute('viewBox', [v.x,v.y,v.w,v.h].join(' '))}
 function point(x,y){const p=svg.createSVGPoint();p.x=x;p.y=y;return p.matrixTransform(svg.getScreenCTM().inverse())}
-function zoom(x,y,f){const a=point(x,y);const next=Math.max(150,Math.min(1800,v.w*f));f=next/v.w;v.x=a.x+(v.x-a.x)*f;v.y=a.y+(v.y-a.y)*f;v.w*=f;v.h*=f;apply()}
+function zoom(x,y,f){const a=point(x,y);const next=Math.max(150,Math.min(3000,v.w*f));f=next/v.w;v.x=a.x+(v.x-a.x)*f;v.y=a.y+(v.y-a.y)*f;v.w*=f;v.h*=f;apply()}
 svg.addEventListener('wheel',e=>{e.preventDefault();zoom(e.clientX,e.clientY,Math.exp(e.deltaY*.0015))},{passive:false});
 svg.addEventListener('pointerdown',e=>{if(e.button!==0)return;svg.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY})});
 svg.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const old=[...pts.values()];const now={x:e.clientX,y:e.clientY};pts.set(e.pointerId,now);const cur=[...pts.values()];if(old.length===1){const a=point(old[0].x,old[0].y),b=point(cur[0].x,cur[0].y);v.x+=a.x-b.x;v.y+=a.y-b.y;apply()}else if(old.length===2){const a={x:(old[0].x+old[1].x)/2,y:(old[0].y+old[1].y)/2},b={x:(cur[0].x+cur[1].x)/2,y:(cur[0].y+cur[1].y)/2};const d0=Math.hypot(old[0].x-old[1].x,old[0].y-old[1].y),d1=Math.hypot(cur[0].x-cur[1].x,cur[0].y-cur[1].y);if(d0>1&&d1>1){zoom(a.x,a.y,d0/d1);const p=point(a.x,a.y),q=point(b.x,b.y);v.x+=p.x-q.x;v.y+=p.y-q.y;apply()}}});
