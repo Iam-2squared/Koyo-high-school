@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f5ef">
+  <title>名古屋市立向陽高校｜外構平面図</title>
+  <link rel="stylesheet" href="./styles.css?v=map-only-1">
+  <script type="module" src="./app.js?v=map-only-1"></script>
+</head>
+<body>
+  <main class="stage" aria-label="向陽高校の外構平面図">
+    <svg id="map" xmlns="http://www.w3.org/2000/svg" viewBox="-22 -18 204 161" aria-labelledby="map-title map-description">
+        <title id="map-title">名古屋市立向陽高校の外構平面図</title>
+        <desc id="map-description">西側に運動場とテニスコート、東側に体育館と校舎が並ぶ。ドラッグで移動、スクロールまたはピンチで拡大縮小。</desc>
+        <defs>
+          <pattern id="solar-grid" width="0.97" height="1.19" patternUnits="userSpaceOnUse">
+            <rect width="0.97" height="1.19" fill="#345565"/>
+            <path d="M0 .59h.97M.485 0v1.19" stroke="#587984" stroke-width=".04"/>
+            <path d="M.97 0H0v1.19" fill="none" stroke="#a5b8bc" stroke-width=".12"/>
+          </pattern>
+          <pattern id="site-grid" width="10" height="10" patternUnits="userSpaceOnUse">
+            <path d="M10 0H0v10" fill="none" stroke="#c0c8bc" stroke-width=".12" opacity=".7"/>
+            <path d="M-0.8 0H.8M0-.8V.8" stroke="#a2ad9f" stroke-width=".18" opacity=".42"/>
+          </pattern>
+          <pattern id="metal-seams" width=".8" height=".8" patternUnits="userSpaceOnUse">
+            <rect width=".8" height=".8" fill="#aebec8"/>
+            <path d="M.4 0v.8" stroke="#8299a7" stroke-width=".08"/>
+          </pattern>
+          <pattern id="asphalt-grain" width="3.5" height="3.5" patternUnits="userSpaceOnUse">
+            <rect width="3.5" height="3.5" fill="#d0d1c7"/>
+            <path d="M.3 .6h.17m2.05 1.72h.22m-.75-1.34h.14M.65 2.96h.24" stroke="#a6afa4" stroke-width=".08"/>
+          </pattern>
+          <pattern id="field-grain" width="5.2" height="4.9" patternUnits="userSpaceOnUse">
+            <rect width="5.2" height="4.9" fill="var(--field)"/>
+            <path d="M.28 .84l.64 .08m1.12 2.8.94-.05M4.8 2.1l-.45 .07M3.1 .4l.47-.04"
+              stroke="#d8ddbc" stroke-width=".16" opacity=".55"/>
+          </pattern>
+        </defs>
+        <rect x="-1000" y="-1000" width="2000" height="2000" fill="#edf0e8"/>
+        <rect x="-1000" y="-1000" width="2000" height="2000" fill="url(#site-grid)"/>
+        <g id="layer-base"></g>
+        <g id="layer-sports"></g>
+        <g id="layer-landscape"></g>
+        <g id="layer-buildings"></g>
+        <g id="layer-labels" aria-hidden="true"></g>
+      </svg>
+    <noscript>平面図の表示にはJavaScriptが必要です。</noscript>
+  </main>
+</body>
+</html>
