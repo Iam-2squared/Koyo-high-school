@@ -6,26 +6,40 @@
 <meta name="theme-color" content="#e8e9e5">
 <title>向陽高校 — 配置図</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#e8e9e5}#map{display:block;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}#map:active{cursor:grabbing}svg polygon,svg path{stroke-linejoin:round;stroke-linecap:round}.roof{fill:#f5f4ef;stroke:#909b9f;stroke-width:1.5}.joint{fill:#bacbd3;stroke:#9ba9ae;stroke-width:1}.yard{fill:#a7b69c;stroke:#889a81;stroke-width:1}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#e8e9e5}#map{display:block;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}#map:active{cursor:grabbing}svg polygon,svg path{stroke-linejoin:round;stroke-linecap:round}.roof{fill:#e4e6e3;stroke:#9aa5a7;stroke-width:1.5;filter:url(#roofShadow)}.joint{fill:#8aaab9;stroke:#7898a6;stroke-width:1}.yard{fill:#a3ae96;stroke:#879281;stroke-width:1}
 </style>
 </head>
 <body>
 <svg id="map" xmlns="http://www.w3.org/2000/svg" viewBox="34 -12 1032 936" role="img" aria-label="向陽高校の航空写真を参考にした概略平面図。測量図ではありません。ドラッグで移動、ピンチまたはスクロールで拡大縮小。">
 <title>向陽高校・概略平面配置</title>
-<desc>航空写真の建物の屋根輪郭を個別に目視トレースした敷地と主要建物の外形。実測座標ではなく、植栽や入口の詳細は含めない。座標は将来の立体化用の暫定ローカル単位。</desc>
+<desc>提供された航空写真を参考にした主要建物の外形と屋根の質感の概略。屋根仕上げの細部は暫定表現。実測座標ではなく、植栽や入口の詳細は含めない。座標は将来の立体化用の暫定ローカル単位。</desc>
 <!-- The drawing is original vector geometry, not an aerial photograph or photographic texture. -->
-<g id="site">
+<defs>
+<pattern id="roofMetal" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-9)"><rect width="7" height="7" fill="#c7cdcf"/><path d="M0 0H7" stroke="#b6bfc1" stroke-width=".6"/></pattern>
+<pattern id="solar" width="9" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-9)"><rect width="9" height="6" fill="#354952"/><path d="M0 0H9V6" fill="none" stroke="#81929c" stroke-width=".7"/></pattern>
+<pattern id="fieldGrain" width="32" height="30" patternUnits="userSpaceOnUse"><rect width="32" height="30" fill="#687e78"/><path d="M1 3l8 2m5 9 11 -2M4 23l6 -2m15 4 4 1" stroke="#899a8b" opacity=".26" stroke-width="1.4"/><path d="M8 12l5 3m5 9 5 -2" stroke="#4c625f" opacity=".28" stroke-width="1.2"/></pattern>
+<filter id="roofShadow" x="-8%" y="-8%" width="120%" height="125%"><feDropShadow dx="3" dy="5" stdDeviation="1.8" flood-color="#38423f" flood-opacity=".22"/></filter>
+</defs><g id="site">
 <!-- Original vector sketch traced by eye from the supplied aerial reference; not surveyed geometry. -->
-<polygon id="campus" points="77,146 1017,22 1022,777 124,884" fill="#d9d8d0" stroke="#a2aba5" stroke-width="2"/>
-<polygon id="field" points="90,208 502,143 593,820 124,868" fill="#8f9f84" stroke="#788b70" stroke-width="2"/>
-<polygon id="upper-field" points="90,208 502,143 530,340 103,389" fill="#83967b"/>
-<path d="M103 389L530 340" stroke="#acb9a0" stroke-width="3" fill="none"/>
+<polygon id="campus" points="77,146 1017,22 1022,777 124,884" fill="#b9b9b2" stroke="#a2aba5" stroke-width="2"/>
+<polygon id="field" points="90,208 502,143 593,820 124,868" fill="url(#fieldGrain)" stroke="#5b726a" stroke-width="2"/>
+<polygon id="upper-field" points="90,208 502,143 530,340 103,389" fill="#657a70" opacity=".35"/>
+<path d="M103 389L530 340" stroke="#93a5a0" stroke-width="2" opacity=".55" fill="none"/>
 <!-- Large northern roof: distinguish the visible outer ledge and inner roof without inventing heights. -->
 <polygon id="north-large-roof" class="roof" points="553,126 844,82 899,267 582,308"/>
-<polygon id="north-roof-inner" points="627,125 824,95 854,249 657,279" fill="#e7eaeb" stroke="#aab2b4" stroke-width="1.5"/>
+<polygon id="north-roof-inner" points="627,125 824,95 854,249 657,279" fill="#e9ebea" stroke="#b1b9ba" stroke-width="1.5"/>
 <polygon id="north-wing" class="roof" points="570,359 620,349 614,323 669,315 674,347 779,328 781,303 833,294 840,322 904,312 920,383 583,431"/>
 <polygon id="middle-wing" class="roof" points="599,540 654,529 657,499 710,491 715,519 791,506 790,475 838,469 846,498 955,480 969,548 608,601"/>
 <polygon id="south-wing" class="roof" points="621,698 681,686 680,653 730,645 737,668 891,644 898,657 939,649 951,721 632,770"/>
+<!-- Roof finish study based on visible features in the provided reference; no photographic pixels or surveyed dimensions. -->
+<g id="roof-finishes" stroke-linejoin="round">
+<path d="M634 132L818 104 845 243 663 271Z" fill="#edf0ee" stroke="#d7dedd" stroke-width="1.1"/>
+<path d="M587 375L902 328 910 365 592 412Z" fill="#d4d8d7" stroke="#b7c0c1"/>
+<path d="M682 366L875 336 880 351 687 382Z" fill="url(#solar)" stroke="#586870" stroke-width="1"/>
+<path d="M624 546L946 498 953 533 630 581Z" fill="#eceeeb" stroke="#d0d5d4" stroke-width="1"/>
+<path d="M865 505L891 501 894 521 868 525Z M900 500L927 496 930 516 903 520Z" fill="url(#solar)" stroke="#687982" stroke-width=".8"/>
+<path d="M639 708L933 663 942 712 647 757Z" fill="url(#roofMetal)" stroke="#b4bec0" stroke-width="1"/>
+</g>
 <!-- Courtyards and visible covered links, represented only as broad exterior shapes. -->
 <polygon id="court-north" class="yard" points="664,424 820,401 836,469 790,476 792,505 714,518 710,490 659,498"/>
 <polygon id="court-south" class="yard" points="674,594 849,570 860,646 735,666 730,644 680,652"/>
