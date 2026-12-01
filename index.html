@@ -2,59 +2,17 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f6f5ef">
   <title>名古屋市立向陽高校｜外構平面図</title>
-  <link rel="stylesheet" href="./styles.css">
-  <script type="module" src="./app.js"></script>
+  <link rel="stylesheet" href="./styles.css?v=map-only-1">
+  <script type="module" src="./app.js?v=map-only-1"></script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="site-mark" aria-hidden="true">
-      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.35">
-        <path d="M5 7h22v18H5zM16 7v18M5 13h11m0 0h11m-11 6h11M8 16h5v6H8z"/>
-      </svg>
-    </div>
-    <div class="site-title">
-      <p class="eyebrow">名古屋市立</p>
-      <h1>向陽高校<span class="subtitle">外構平面図</span></h1>
-    </div>
-    <div class="header-actions">
-      <details class="export-menu" id="export-menu">
-        <summary class="button button-quiet">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 16v4h14v-4"/></svg>
-          <span>書き出し</span>
-        </summary>
-        <div class="export-options">
-          <button type="button" id="export-svg">平面図<span>SVG</span></button>
-          <button type="button" id="export-json">3D用の輪郭データ<span>JSON</span></button>
-        </div>
-      </details>
-    </div>
-  </header>
-  <main class="workspace">
-    <aside class="sidebar" aria-label="地図の表示設定">
-      <div class="layers">
-        <h2>表示レイヤー</h2>
-        <div class="layer-list">
-          <label class="layer-row"><input type="checkbox" data-layer="buildings" checked><span class="swatch swatch-buildings"></span><span>建物・屋根</span></label>
-          <label class="layer-row"><input type="checkbox" data-layer="landscape" checked><span class="swatch swatch-landscape"></span><span>中庭・植栽</span></label>
-          <label class="layer-row"><input type="checkbox" data-layer="sports" checked><span class="swatch swatch-sports"></span><span>運動施設</span></label>
-          <label class="layer-row"><input type="checkbox" data-layer="labels" checked><span class="swatch swatch-labels"></span><span>施設名</span></label>
-        </div>
-      </div>
-      <section class="detail-card" aria-live="polite" aria-atomic="true">
-        <p class="panel-kicker">選択した場所</p>
-        <h2 id="selection-title">敷地全体</h2>
-        <p id="selection-copy">建物や運動施設を選ぶと、図に描いた内容を確認できます。</p>
-        <p id="selection-size" hidden></p>
-      </section>
-      <p class="sidebar-note">提供された航空写真から読み取った外構図です。縮尺と輪郭は概算です。</p>
-    </aside>
-    <section class="stage" aria-label="向陽高校の外構平面図">
-      <svg id="map" xmlns="http://www.w3.org/2000/svg" viewBox="-22 -18 204 161" aria-labelledby="map-title map-description">
+  <main class="stage" aria-label="向陽高校の外構平面図">
+    <svg id="map" xmlns="http://www.w3.org/2000/svg" viewBox="-22 -18 204 161" aria-labelledby="map-title map-description">
         <title id="map-title">名古屋市立向陽高校の外構平面図</title>
-        <desc id="map-description">西側に運動場とテニスコート、東側に体育館と校舎が並ぶ。ドラッグで移動、スクロールまたはピンチで拡大縮小。図形はクリックやタブキーで選べます。</desc>
+        <desc id="map-description">西側に運動場とテニスコート、東側に体育館と校舎が並ぶ。ドラッグで移動、スクロールまたはピンチで拡大縮小。</desc>
         <defs>
           <pattern id="solar-grid" width="0.97" height="1.19" patternUnits="userSpaceOnUse">
             <rect width="0.97" height="1.19" fill="#345565"/>
@@ -87,23 +45,7 @@
         <g id="layer-buildings"></g>
         <g id="layer-labels" aria-hidden="true"></g>
       </svg>
-      <div class="map-tools" aria-label="地図の操作">
-        <button class="icon-button" id="zoom-in" type="button" title="拡大" aria-label="拡大">+</button>
-        <button class="icon-button" id="zoom-out" type="button" title="縮小" aria-label="縮小">−</button>
-        <button class="icon-button" id="reset-view" type="button" title="全体表示" aria-label="全体表示">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/><circle cx="12" cy="12" r="2"/></svg>
-        </button>
-      </div>
-      <div class="map-orientation" title="航空写真の上方向を基準にした方位" aria-label="写真の上方向">
-        <svg width="19" height="27" viewBox="0 0 19 27" aria-hidden="true"><path d="M9.5 2 16 22l-6.5-4L3 22Z" fill="none" stroke="currentColor" stroke-width="1.25"/><path d="M9.5 2v16L3 22Z" fill="currentColor"/></svg>
-        <span>写真上</span>
-      </div>
-      <div class="map-meta">
-        <span id="scale-label">20 m（概算）</span>
-        <span id="scale-bar" aria-hidden="true"></span>
-      </div>
-      <noscript>平面図の表示にはJavaScriptが必要です。</noscript>
-    </section>
+    <noscript>平面図の表示にはJavaScriptが必要です。</noscript>
   </main>
 </body>
 </html>
