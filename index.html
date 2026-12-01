@@ -1,89 +1,109 @@
 <!doctype html>
 <html lang="ja">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#e8e9e5">
-<title>向陽高校 — 配置図</title>
-<style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#e8e9e5}#map{display:block;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}#map:active{cursor:grabbing}svg polygon,svg path{stroke-linejoin:round;stroke-linecap:round}.roof{fill:#e4e6e3;stroke:#9aa5a7;stroke-width:1.5;filter:url(#roofShadow)}.joint{fill:#8aaab9;stroke:#7898a6;stroke-width:1}.yard{fill:#a3ae96;stroke:#879281;stroke-width:1}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5ef">
+  <title>名古屋市立向陽高校｜外構平面図</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
 </head>
 <body>
-<svg id="map" xmlns="http://www.w3.org/2000/svg" viewBox="0 -10 945 865" role="img" aria-label="向陽高校の航空写真を参考にした概略平面図。測量図ではありません。ドラッグで移動、ピンチまたはスクロールで拡大縮小。">
-<title>向陽高校・概略平面配置</title>
-<desc>提供された複数の航空写真を位置合わせし、主要建物の屋根輪郭と運動施設を目視で図形化した外観概略図。測量図ではありません。樹木・元写真・操作パネルは含めません。</desc>
-<!-- The drawing is original vector geometry, not an aerial photograph or photographic texture. -->
-<defs>
-<pattern id="solar" width="7.5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-9)"><rect width="7.5" height="5" fill="#394b55"/><path d="M0 0H7.5V5" fill="none" stroke="#9cabb1" stroke-width=".55"/></pattern>
-<pattern id="metal" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-9)"><rect width="6" height="6" fill="#aeb9c0"/><path d="M0 0H6" stroke="#95a4ad" stroke-width=".35"/></pattern>
-<pattern id="court" width="13" height="13" patternUnits="userSpaceOnUse"><rect width="13" height="13" fill="#687e79"/><path d="M1 2l2 1m5 4 3 1M3 11l2 -1" fill="none" stroke="#91a29b" opacity=".26" stroke-width="1"/></pattern>
-<pattern id="pavers" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-9)"><rect width="8" height="8" fill="#b6a48b"/><path d="M0 0H8V8" stroke="#9d8d79" stroke-width=".35" fill="none"/></pattern>
-<filter id="roofShadow" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="1.8" dy="2.8" stdDeviation="1.3" flood-color="#343c3a" flood-opacity=".23"/></filter>
-<g id="tennis"><rect width="38" height="85" fill="none" stroke="#e1e1d0" stroke-width="1.2"/><path d="M5.1 0V85M32.9 0V85M0 42.5H38M5.1 19.5H32.9M5.1 65.5H32.9M19 19.5V65.5" fill="none" stroke="#e1e1d0" stroke-width="1.05"/></g>
-</defs>
-<!-- Exterior-only visual study. Nine enlarged reference views aligned with overview by feature matching; vector outlines are manually interpreted, not a survey. -->
-<g id="site">
-<polygon points="27,152 906,12 918,720 84,835" fill="#b1afa5" stroke="#929b91" stroke-width="1.4"/>
-<polygon points="33,183 431,119 535,775 85,826" fill="#647a75" stroke="#82958c" stroke-width="1.2"/>
-<polygon points="38,198 426,141 449,330 53,380" fill="url(#court)" stroke="#95aaa0" stroke-width="1.2"/>
-<g transform="translate(54 229) rotate(-9) scale(1.34 1.34)">
-<use href="#tennis" x="0"/><use href="#tennis" x="48"/><use href="#tennis" x="96"/><use href="#tennis" x="144"/><use href="#tennis" x="192"/>
-</g>
-<polygon points="53,381 449,332 526,748 502,779 85,818" fill="#697c75" stroke="#91a49b" stroke-width="1.4"/>
-<path d="M54 379L446 325" stroke="#a5b4aa" stroke-width="3.5"/>
-<polygon points="54,385 75,381 79,440 59,445" fill="#c4b599"/>
-<path d="M94 805L490 755M90 797L486 747" stroke="#9eafa3" opacity=".65" fill="none" stroke-width=".8"/>
-<g fill="#7b807b" stroke="#b5b6ac" stroke-width="1">
-<polygon points="39,167 117,154 123,177 43,190"/><polygon points="152,146 231,133 236,155 157,170"/><polygon points="254,130 335,117 340,139 257,153"/><polygon points="353,115 408,107 413,130 357,140"/>
-</g>
-<!-- Visible exterior masses and roof surfaces only. -->
-<g id="gym">
-<polygon class="roof" points="478,122 749,78 798,252 510,295"/>
-<polygon points="480,125 535,116 567,280 512,290" fill="url(#metal)" stroke="#b4bdc0"/>
-<polygon points="536,114 749,80 782,239 564,276" fill="#f3f2ee" stroke="#c8cdce"/>
-<polygon points="557,131 730,104 757,216 578,246" fill="#dce1e3" stroke="#c0c7cb"/>
-<polygon points="498,96 736,58 742,77 504,116" fill="#8c6559" stroke="#b5a094" stroke-width="1.2"/>
-</g>
-<g id="north-roof">
-<polygon class="roof" points="496,344 553,334 548,303 590,295 594,321 692,304 696,283 742,275 750,300 810,290 822,354 508,405"/>
-<polygon points="599,307 688,292 693,317 604,331" fill="#aeb7bc" stroke="#89969e"/>
-<polygon points="514,352 558,345 565,372 520,379" fill="url(#solar)" stroke="#75858c"/>
-<polygon points="598,340 796,309 802,337 604,370" fill="url(#solar)" stroke="#75858c"/>
-</g>
-<g id="middle-roof">
-<polygon class="roof" points="521,509 578,499 574,472 625,464 629,489 699,477 695,450 747,441 753,466 862,451 874,518 535,578"/>
-<polygon points="773,484 801,479 807,503 778,509" fill="url(#solar)" stroke="#74868e"/>
-<polygon points="815,476 843,471 849,496 821,501" fill="url(#solar)" stroke="#74868e"/>
-<path d="M535 560L869 507" stroke="#c1c8ca" stroke-width="1" fill="none"/>
-</g>
-<g id="south-roof">
-<polygon class="roof" points="544,661 602,651 596,620 646,611 651,636 786,613 783,603 815,597 820,610 841,607 858,675 557,725"/>
-<polygon points="551,663 839,616 852,674 561,717" fill="url(#metal)" stroke="#97a5ad"/>
-<path d="M567 703L851 656" fill="none" stroke="#d4dbdc" stroke-width="1.6"/>
-</g>
-<!-- Broad courtyard finishes and non-photographic surface color; vegetation objects omitted. -->
-<g id="courtyard-finishes">
-<polygon points="575,404 729,380 742,432 629,461 585,468" fill="#a68b7e"/>
-<path d="M597 440L717 413M614 434L631 449M647 431L669 447M680 424L695 405" stroke="#c4baaa" stroke-width="3" fill="none" opacity=".8"/>
-<polygon points="600,578 759,551 776,608 652,630 611,632" fill="#a9aa87"/>
-</g>
-<!-- No access or circulation details, labels or photo pixels are included. -->
-</g>
-</svg>
-<script>
-(() => {
-const svg=document.getElementById('map');
-const home={x:0,y:-10,w:945,h:865};let v={...home};
-const pts=new Map();
-function apply(){svg.setAttribute('viewBox', [v.x,v.y,v.w,v.h].join(' '))}
-function point(x,y){const p=svg.createSVGPoint();p.x=x;p.y=y;return p.matrixTransform(svg.getScreenCTM().inverse())}
-function zoom(x,y,f){const a=point(x,y);const next=Math.max(150,Math.min(3000,v.w*f));f=next/v.w;v.x=a.x+(v.x-a.x)*f;v.y=a.y+(v.y-a.y)*f;v.w*=f;v.h*=f;apply()}
-svg.addEventListener('wheel',e=>{e.preventDefault();zoom(e.clientX,e.clientY,Math.exp(e.deltaY*.0015))},{passive:false});
-svg.addEventListener('pointerdown',e=>{if(e.button!==0)return;svg.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY})});
-svg.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const old=[...pts.values()];const now={x:e.clientX,y:e.clientY};pts.set(e.pointerId,now);const cur=[...pts.values()];if(old.length===1){const a=point(old[0].x,old[0].y),b=point(cur[0].x,cur[0].y);v.x+=a.x-b.x;v.y+=a.y-b.y;apply()}else if(old.length===2){const a={x:(old[0].x+old[1].x)/2,y:(old[0].y+old[1].y)/2},b={x:(cur[0].x+cur[1].x)/2,y:(cur[0].y+cur[1].y)/2};const d0=Math.hypot(old[0].x-old[1].x,old[0].y-old[1].y),d1=Math.hypot(cur[0].x-cur[1].x,cur[0].y-cur[1].y);if(d0>1&&d1>1){zoom(a.x,a.y,d0/d1);const p=point(a.x,a.y),q=point(b.x,b.y);v.x+=p.x-q.x;v.y+=p.y-q.y;apply()}}});
-for(const ev of ['pointerup','pointercancel','lostpointercapture'])svg.addEventListener(ev,e=>pts.delete(e.pointerId));
-})();
-</script>
+  <header class="site-header">
+    <div class="site-mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.35">
+        <path d="M5 7h22v18H5zM16 7v18M5 13h11m0 0h11m-11 6h11M8 16h5v6H8z"/>
+      </svg>
+    </div>
+    <div class="site-title">
+      <p class="eyebrow">名古屋市立</p>
+      <h1>向陽高校<span class="subtitle">外構平面図</span></h1>
+    </div>
+    <div class="header-actions">
+      <details class="export-menu" id="export-menu">
+        <summary class="button button-quiet">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 16v4h14v-4"/></svg>
+          <span>書き出し</span>
+        </summary>
+        <div class="export-options">
+          <button type="button" id="export-svg">平面図<span>SVG</span></button>
+          <button type="button" id="export-json">3D用の輪郭データ<span>JSON</span></button>
+        </div>
+      </details>
+    </div>
+  </header>
+  <main class="workspace">
+    <aside class="sidebar" aria-label="地図の表示設定">
+      <div class="layers">
+        <h2>表示レイヤー</h2>
+        <div class="layer-list">
+          <label class="layer-row"><input type="checkbox" data-layer="buildings" checked><span class="swatch swatch-buildings"></span><span>建物・屋根</span></label>
+          <label class="layer-row"><input type="checkbox" data-layer="landscape" checked><span class="swatch swatch-landscape"></span><span>中庭・植栽</span></label>
+          <label class="layer-row"><input type="checkbox" data-layer="sports" checked><span class="swatch swatch-sports"></span><span>運動施設</span></label>
+          <label class="layer-row"><input type="checkbox" data-layer="labels" checked><span class="swatch swatch-labels"></span><span>施設名</span></label>
+        </div>
+      </div>
+      <section class="detail-card" aria-live="polite" aria-atomic="true">
+        <p class="panel-kicker">選択した場所</p>
+        <h2 id="selection-title">敷地全体</h2>
+        <p id="selection-copy">建物や運動施設を選ぶと、図に描いた内容を確認できます。</p>
+        <p id="selection-size" hidden></p>
+      </section>
+      <p class="sidebar-note">提供された航空写真から読み取った外構図です。縮尺と輪郭は概算です。</p>
+    </aside>
+    <section class="stage" aria-label="向陽高校の外構平面図">
+      <svg id="map" xmlns="http://www.w3.org/2000/svg" viewBox="-22 -18 204 161" aria-labelledby="map-title map-description">
+        <title id="map-title">名古屋市立向陽高校の外構平面図</title>
+        <desc id="map-description">西側に運動場とテニスコート、東側に体育館と校舎が並ぶ。ドラッグで移動、スクロールまたはピンチで拡大縮小。図形はクリックやタブキーで選べます。</desc>
+        <defs>
+          <pattern id="solar-grid" width="0.97" height="1.19" patternUnits="userSpaceOnUse">
+            <rect width="0.97" height="1.19" fill="#345565"/>
+            <path d="M0 .59h.97M.485 0v1.19" stroke="#587984" stroke-width=".04"/>
+            <path d="M.97 0H0v1.19" fill="none" stroke="#a5b8bc" stroke-width=".12"/>
+          </pattern>
+          <pattern id="site-grid" width="10" height="10" patternUnits="userSpaceOnUse">
+            <path d="M10 0H0v10" fill="none" stroke="#c0c8bc" stroke-width=".12" opacity=".7"/>
+            <path d="M-0.8 0H.8M0-.8V.8" stroke="#a2ad9f" stroke-width=".18" opacity=".42"/>
+          </pattern>
+          <pattern id="metal-seams" width=".8" height=".8" patternUnits="userSpaceOnUse">
+            <rect width=".8" height=".8" fill="#aebec8"/>
+            <path d="M.4 0v.8" stroke="#8299a7" stroke-width=".08"/>
+          </pattern>
+          <pattern id="asphalt-grain" width="3.5" height="3.5" patternUnits="userSpaceOnUse">
+            <rect width="3.5" height="3.5" fill="#d0d1c7"/>
+            <path d="M.3 .6h.17m2.05 1.72h.22m-.75-1.34h.14M.65 2.96h.24" stroke="#a6afa4" stroke-width=".08"/>
+          </pattern>
+          <pattern id="field-grain" width="5.2" height="4.9" patternUnits="userSpaceOnUse">
+            <rect width="5.2" height="4.9" fill="var(--field)"/>
+            <path d="M.28 .84l.64 .08m1.12 2.8.94-.05M4.8 2.1l-.45 .07M3.1 .4l.47-.04"
+              stroke="#d8ddbc" stroke-width=".16" opacity=".55"/>
+          </pattern>
+        </defs>
+        <rect x="-1000" y="-1000" width="2000" height="2000" fill="#edf0e8"/>
+        <rect x="-1000" y="-1000" width="2000" height="2000" fill="url(#site-grid)"/>
+        <g id="layer-base"></g>
+        <g id="layer-sports"></g>
+        <g id="layer-landscape"></g>
+        <g id="layer-buildings"></g>
+        <g id="layer-labels" aria-hidden="true"></g>
+      </svg>
+      <div class="map-tools" aria-label="地図の操作">
+        <button class="icon-button" id="zoom-in" type="button" title="拡大" aria-label="拡大">+</button>
+        <button class="icon-button" id="zoom-out" type="button" title="縮小" aria-label="縮小">−</button>
+        <button class="icon-button" id="reset-view" type="button" title="全体表示" aria-label="全体表示">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/><circle cx="12" cy="12" r="2"/></svg>
+        </button>
+      </div>
+      <div class="map-orientation" title="航空写真の上方向を基準にした方位" aria-label="写真の上方向">
+        <svg width="19" height="27" viewBox="0 0 19 27" aria-hidden="true"><path d="M9.5 2 16 22l-6.5-4L3 22Z" fill="none" stroke="currentColor" stroke-width="1.25"/><path d="M9.5 2v16L3 22Z" fill="currentColor"/></svg>
+        <span>写真上</span>
+      </div>
+      <div class="map-meta">
+        <span id="scale-label">20 m（概算）</span>
+        <span id="scale-bar" aria-hidden="true"></span>
+      </div>
+      <noscript>平面図の表示にはJavaScriptが必要です。</noscript>
+    </section>
+  </main>
 </body>
 </html>
