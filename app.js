@@ -1,6 +1,5 @@
 import { buildingFeatures, buildingDetails } from './campus-buildings.js';
 import { groundFeatures, groundDetails, trees } from './campus-ground.js';
-import { drawEastGateMarker, eastGateModel, mountEastGateViewer } from './east-gate.js';
 
 const svg = document.querySelector('#map');
 const svgNS = 'http://www.w3.org/2000/svg';
@@ -34,10 +33,16 @@ const baseDetails = [
     fill: 'none', stroke: '#b7bdb0', strokeWidth: 0.28 },
 ];
 const details = [...baseDetails, ...groundDetails, ...buildingDetails];
-const layers = new Map(['base', 'sports', 'landscape', 'buildings', 'east-gate'].map(name => [
+const layers = new Map(['base', 'sports', 'landscape', 'buildings', 'labels'].map(name => [
   name, document.querySelector(`#layer-${name}`),
 ]));
 const shapeTags = new Set(['polygon', 'path', 'rect', 'line', 'circle', 'ellipse']);
+const selectionTitle = document.querySelector('#selection-title');
+const selectionCopy = document.querySelector('#selection-copy');
+const selectionSize = document.querySelector('#selection-size');
+const scaleLabel = document.querySelector('#scale-label');
+const scaleBar = document.querySelector('#scale-bar');
+let selectedId = null;
 let view = { ...home };
 
 function makeShape(tag, attrs = {}) {
@@ -60,15 +65,28 @@ function addDetails(category) {
 }
 
 function addFeature(feature) {
+  const interactive = feature.category !== 'base';
   const shape = makeShape('polygon', {
     points: feature.polygon,
     fill: feature.fill,
     stroke: feature.stroke ?? (feature.category === 'buildings' ? '#748588' : '#788b7d'),
     strokeWidth: feature.strokeWidth ?? 0.27,
+    class: `feature feature-${feature.category}`,
     strokeLinejoin: 'round',
     'data-feature': feature.id,
+    tabindex: interactive ? 0 : null,
+    role: interactive ? 'button' : null,
+    'aria-label': interactive ? feature.name : null,
   });
   layers.get(feature.category).append(shape);
+
+  if (!feature.labelAt) return;
+  const [x, y] = feature.labelAt;
+  const group = makeShape('g', { class: 'feature-label', 'data-label-layer': feature.category });
+  const label = makeShape('text', { x, y, class: 'feature-label-text', 'text-anchor': 'middle' });
+  label.textContent = feature.name;
+  group.append(label);
+  layers.get('labels').append(group);
 }
 
 function addTree({ x, y, r }) {
@@ -91,33 +109,55 @@ siteContext.append(...contextDetails.slice(2));
 for (const category of ['sports', 'landscape', 'buildings']) addDetails(category);
 trees.forEach(addTree);
 
-const gate = makeShape('g', {
-  class: 'east-gate-marker',
-  transform: 'translate(161 38)',
-  tabindex: 0,
-  role: 'button',
-  'aria-label': '東門の3Dモデルを開く',
-  'aria-haspopup': 'dialog',
-});
-drawEastGateMarker(gate);
-layers.get('east-gate').append(gate);
-
-const dialog = document.querySelector('#gate-dialog');
-const gateViewer = mountEastGateViewer({
-  canvas: document.querySelector('#gate-canvas'),
-  resetButton: document.querySelector('#gate-reset'),
-});
-function openGate() {
-  if (dialog.open) return;
-  document.querySelector('#export-menu').open = false;
-  dialog.showModal();
-  gateViewer.render();
+function polygonArea(points) {
+  return Math.abs(points.reduce((area, [x, y], index) => {
+    const [nextX, nextY] = points[(index + 1) % points.length];
+    return area + x * nextY - y * nextX;
+  }, 0)) / 2;
 }
-document.querySelector('#gate-open').addEventListener('click', openGate);
-document.querySelector('#gate-close').addEventListener('click', () => dialog.close());
+
+function selectFeature(id) {
+  if (selectedId) svg.querySelector(`[data-feature="${selectedId}"]`)?.classList.remove('is-selected');
+  const feature = features.find(item => item.id === id && item.category !== 'base');
+  selectedId = feature?.id ?? null;
+  selectionSize.hidden = !feature;
+  if (!feature) {
+    selectionTitle.textContent = '敷地全体';
+    selectionCopy.textContent = '建物や運動施設を選ぶと、図に描いた内容を確認できます。';
+    return;
+  }
+  svg.querySelector(`[data-feature="${feature.id}"]`).classList.add('is-selected');
+  selectionTitle.textContent = feature.name;
+  selectionCopy.textContent = feature.description ?? '航空写真から読み取った外形を表示しています。';
+  const area = polygonArea(feature.polygon);
+  const measuredArea = area < 100 ? Math.round(area) : Math.round(area / 10) * 10;
+  selectionSize.textContent = `図上面積　約 ${measuredArea.toLocaleString('ja-JP')} m²`;
+}
+
+for (const toggle of document.querySelectorAll('[data-layer]')) {
+  toggle.addEventListener('change', () => {
+    const layer = toggle.dataset.layer;
+    layers.get(layer).toggleAttribute('data-layer-hidden', !toggle.checked);
+    for (const label of svg.querySelectorAll(`[data-label-layer="${layer}"]`)) {
+      label.toggleAttribute('data-layer-hidden', !toggle.checked);
+    }
+    if (!toggle.checked && features.find(feature => feature.id === selectedId)?.category === layer) selectFeature(null);
+  });
+}
+
+function scaleValue(scale) {
+  return [0.5, 1, 2, 5, 10, 20, 50].reduce((best, candidate) => (
+    Math.abs(candidate * scale - 80) < Math.abs(best * scale - 80) ? candidate : best
+  ));
+}
 
 function updateView() {
   svg.setAttribute('viewBox', [view.x, view.y, view.width, view.height].join(' '));
+  const scale = svg.getScreenCTM()?.a;
+  if (!scale) return;
+  const metres = scaleValue(scale);
+  scaleLabel.textContent = `${metres} m（概算）`;
+  scaleBar.style.width = `${metres * scale}px`;
 }
 
 function point(x, y) {
@@ -176,7 +216,7 @@ svg.addEventListener('pointerdown', event => {
   if (pointers.size === 0) gestureMoved = false;
   else gestureMoved = true;
   pointers.set(event.pointerId, {
-    ...position(event), start: position(event), onGate: gate.contains(event.target),
+    ...position(event), start: position(event), feature: event.target.closest('[data-feature]')?.dataset.feature,
   });
   svg.setPointerCapture(event.pointerId);
 });
@@ -202,9 +242,8 @@ svg.addEventListener('pointermove', event => {
 });
 svg.addEventListener('pointerup', event => {
   const previous = pointers.get(event.pointerId);
-  const open = previous?.onGate && !gestureMoved && pointers.size === 1;
+  if (previous && !gestureMoved && pointers.size === 1) selectFeature(previous.feature);
   releasePointer(event);
-  if (open) openGate();
 });
 function releasePointer(event) {
   pointers.delete(event.pointerId);
@@ -212,11 +251,16 @@ function releasePointer(event) {
 }
 svg.addEventListener('pointercancel', releasePointer);
 svg.addEventListener('lostpointercapture', releasePointer);
-gate.addEventListener('keydown', event => {
-  if (!['Enter', ' '].includes(event.key)) return;
-  event.preventDefault();
-  openGate();
+svg.addEventListener('keydown', event => {
+  const feature = event.target.closest('[data-feature]')?.dataset.feature;
+  if (feature && ['Enter', ' '].includes(event.key)) {
+    event.preventDefault();
+    selectFeature(feature);
+  } else if (event.key === 'Escape') {
+    selectFeature(null);
+  }
 });
+new ResizeObserver(updateView).observe(svg);
 updateView();
 
 function saveFile(filename, contents, mimeType) {
@@ -232,20 +276,19 @@ function saveFile(filename, contents, mimeType) {
 document.querySelector('#export-json').addEventListener('click', () => {
   const data = {
     title: '名古屋市立向陽高校 外構平面図',
-    version: 2,
-    source: '添付の航空写真と東側の地上写真',
+    version: 1,
+    source: '添付の航空写真の全景と拡大画像',
     coordinateSystem: {
       unit: 'm', axes: { x: '校舎の長辺に沿って東向き', y: '校舎の長辺に垂直に南向き' },
       origin: '全景画像の運動施設北西付近', orientation: '校舎の長辺で回転を補正したローカル座標',
     },
     measurement: { method: '全景の50 m目盛と拡大画像の重なりから概算', verticalDatum: null,
-      note: '建物は航空写真で読み取れる屋根の輪郭。地表とのずれと高さは未計測。校舎名は方位に基づく仮称。' },
+      note: '建物は航空写真で読み取れる屋根の輪郭。地表とのずれと高さは未計測。校舎名は図中での仮称。' },
     features: features.map(({ id, name, category, kind, polygon }) => ({
       id, name, category, kind: kind ?? category, polygon, approximate: true,
     })),
     treeCrowns: trees.map(({ x, y, r }) => ({ center: [x, y], radius: r })),
     linework: [...groundDetails, ...buildingDetails],
-    eastGate: { name: '東門', unit: 'model', approximate: true, geometry: eastGateModel },
   };
   saveFile('koyo-campus-plan.json', `${JSON.stringify(data, null, 2)}\n`, 'application/json');
 });
@@ -257,10 +300,9 @@ document.querySelector('#export-svg').addEventListener('click', () => {
   copy.setAttribute('viewBox', [home.x, home.y, home.width, home.height].join(' '));
   copy.setAttribute('width', '1224');
   copy.setAttribute('height', '966');
-  copy.querySelectorAll('[tabindex]').forEach(node => {
-    node.removeAttribute('tabindex');
-    node.removeAttribute('role');
-  });
+  copy.querySelectorAll('[data-layer-hidden]').forEach(node => node.removeAttribute('data-layer-hidden'));
+  copy.querySelectorAll('polygon.is-selected').forEach(node => node.classList.remove('is-selected'));
+  copy.querySelectorAll('[tabindex]').forEach(node => node.removeAttribute('tabindex'));
   const styles = getComputedStyle(document.documentElement);
   copy.querySelectorAll('[fill],[stroke]').forEach(node => {
     for (const attr of ['fill', 'stroke']) {
@@ -268,5 +310,18 @@ document.querySelector('#export-svg').addEventListener('click', () => {
       if (property) node.setAttribute(attr, styles.getPropertyValue(property).trim());
     }
   });
+  copy.querySelectorAll('.feature-label-text').forEach(label => {
+    for (const [name, value] of Object.entries({
+      'font-size': '2.7', 'font-weight': '700', 'font-family': 'sans-serif',
+      fill: '#263b36', stroke: '#f6f6ef', 'stroke-width': '0.8', 'paint-order': 'stroke',
+      'stroke-linejoin': 'round',
+    })) label.setAttribute(name, value);
+  });
+  const ruler = makeShape('g', { 'aria-label': '縮尺 20メートル（概算）' });
+  ruler.append(makeShape('path', { d: 'M-18 -13v1.2H2V-13', fill: 'none', stroke: '#315048', strokeWidth: 0.22 }));
+  const rulerText = makeShape('text', { x: -18, y: -14.3, fill: '#315048', 'font-size': 2, 'font-family': 'sans-serif' });
+  rulerText.textContent = '20 m（概算）';
+  ruler.append(rulerText);
+  copy.append(ruler);
   saveFile('koyo-campus-plan.svg', new XMLSerializer().serializeToString(copy), 'image/svg+xml');
 });

@@ -2,86 +2,108 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#edf0e8">
-  <title>名古屋市立向陽高校</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5ef">
+  <title>名古屋市立向陽高校｜外構平面図</title>
   <link rel="stylesheet" href="./styles.css">
   <script type="module" src="./app.js"></script>
 </head>
 <body>
-  <main class="stage" aria-label="向陽高校の外構地図">
-    <svg id="map" xmlns="http://www.w3.org/2000/svg" viewBox="-22 -18 204 161" aria-label="名古屋市立向陽高校の外構地図" aria-describedby="map-description">
-      <desc id="map-description">平面図をドラッグして移動、スクロールまたはピンチで拡大縮小できます。東門を選ぶと立体モデルが開きます。</desc>
-      <defs>
-        <pattern id="solar-grid" width="0.97" height="1.19" patternUnits="userSpaceOnUse">
-          <rect width="0.97" height="1.19" fill="#345565"/>
-          <path d="M0 .59h.97M.485 0v1.19" stroke="#587984" stroke-width=".04"/>
-          <path d="M.97 0H0v1.19" fill="none" stroke="#a5b8bc" stroke-width=".12"/>
-        </pattern>
-        <pattern id="site-grid" width="10" height="10" patternUnits="userSpaceOnUse">
-          <path d="M10 0H0v10" fill="none" stroke="#c0c8bc" stroke-width=".12" opacity=".7"/>
-          <path d="M-0.8 0H.8M0-.8V.8" stroke="#a2ad9f" stroke-width=".18" opacity=".42"/>
-        </pattern>
-        <pattern id="metal-seams" width=".8" height=".8" patternUnits="userSpaceOnUse">
-          <rect width=".8" height=".8" fill="#aebec8"/>
-          <path d="M.4 0v.8" stroke="#8299a7" stroke-width=".08"/>
-        </pattern>
-        <pattern id="asphalt-grain" width="3.5" height="3.5" patternUnits="userSpaceOnUse">
-          <rect width="3.5" height="3.5" fill="#d0d1c7"/>
-          <path d="M.3 .6h.17m2.05 1.72h.22m-.75-1.34h.14M.65 2.96h.24" stroke="#a6afa4" stroke-width=".08"/>
-        </pattern>
-        <pattern id="field-grain" width="5.2" height="4.9" patternUnits="userSpaceOnUse">
-          <rect width="5.2" height="4.9" fill="var(--field)"/>
-          <path d="M.28 .84l.64 .08m1.12 2.8.94-.05M4.8 2.1l-.45 .07M3.1 .4l.47-.04"
-            stroke="#d8ddbc" stroke-width=".16" opacity=".55"/>
-        </pattern>
-      </defs>
-      <rect x="-1000" y="-1000" width="2000" height="2000" fill="#edf0e8"/>
-      <rect x="-1000" y="-1000" width="2000" height="2000" fill="url(#site-grid)"/>
-      <g id="layer-base"></g>
-      <g id="layer-sports"></g>
-      <g id="layer-landscape"></g>
-      <g id="layer-buildings"></g>
-      <g id="layer-east-gate"></g>
-    </svg>
-    <div class="map-tools icon-tray" role="group" aria-label="地図の操作">
-      <button class="icon-button" id="zoom-in" type="button" aria-label="拡大">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-      </button>
-      <button class="icon-button" id="zoom-out" type="button" aria-label="縮小">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>
-      </button>
-      <button class="icon-button" id="reset-view" type="button" aria-label="全体表示">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5h5v-5"/><circle cx="12" cy="12" r="2"/></svg>
-      </button>
-      <button class="icon-button" id="gate-open" type="button" aria-label="東門の3Dモデルを開く" aria-haspopup="dialog">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 7.5 4.2v8.6L12 20.5l-7.5-4.2V7.7L12 3.5Zm0 8.7 7.5-4.5M12 12.2 4.5 7.7m7.5 4.5v8.3"/></svg>
-      </button>
+  <header class="site-header">
+    <div class="site-mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.35">
+        <path d="M5 7h22v18H5zM16 7v18M5 13h11m0 0h11m-11 6h11M8 16h5v6H8z"/>
+      </svg>
+    </div>
+    <div class="site-title">
+      <p class="eyebrow">名古屋市立</p>
+      <h1>向陽高校<span class="subtitle">外構平面図</span></h1>
+    </div>
+    <div class="header-actions">
       <details class="export-menu" id="export-menu">
-        <summary class="icon-button" aria-label="書き出し">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-4-4 4 4 4-4M5 16v4h14v-4"/></svg>
+        <summary class="button button-quiet">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 16v4h14v-4"/></svg>
+          <span>書き出し</span>
         </summary>
-        <div class="export-options icon-tray" role="group" aria-label="書き出し形式">
-          <button class="icon-button" type="button" id="export-svg" aria-label="平面図をSVGで書き出す">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="5.5" width="15" height="13" rx="1.5"/><path d="m5 16 5-5 3.5 3.5 2-2 3.5 3.5"/><circle cx="15.5" cy="9" r="1"/></svg>
-          </button>
-          <button class="icon-button" type="button" id="export-json" aria-label="輪郭データをJSONで書き出す">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H7.5A1.5 1.5 0 0 0 6 6.5V9a3 3 0 0 1-2 3 3 3 0 0 1 2 3v2.5A1.5 1.5 0 0 0 7.5 19H9m6-14h1.5A1.5 1.5 0 0 1 18 6.5V9a3 3 0 0 0 2 3 3 3 0 0 0-2 3v2.5a1.5 1.5 0 0 1-1.5 1.5H15"/></svg>
-          </button>
+        <div class="export-options">
+          <button type="button" id="export-svg">平面図<span>SVG</span></button>
+          <button type="button" id="export-json">3D用の輪郭データ<span>JSON</span></button>
         </div>
       </details>
     </div>
+  </header>
+  <main class="workspace">
+    <aside class="sidebar" aria-label="地図の表示設定">
+      <div class="layers">
+        <h2>表示レイヤー</h2>
+        <div class="layer-list">
+          <label class="layer-row"><input type="checkbox" data-layer="buildings" checked><span class="swatch swatch-buildings"></span><span>建物・屋根</span></label>
+          <label class="layer-row"><input type="checkbox" data-layer="landscape" checked><span class="swatch swatch-landscape"></span><span>中庭・植栽</span></label>
+          <label class="layer-row"><input type="checkbox" data-layer="sports" checked><span class="swatch swatch-sports"></span><span>運動施設</span></label>
+          <label class="layer-row"><input type="checkbox" data-layer="labels" checked><span class="swatch swatch-labels"></span><span>施設名</span></label>
+        </div>
+      </div>
+      <section class="detail-card" aria-live="polite" aria-atomic="true">
+        <p class="panel-kicker">選択した場所</p>
+        <h2 id="selection-title">敷地全体</h2>
+        <p id="selection-copy">建物や運動施設を選ぶと、図に描いた内容を確認できます。</p>
+        <p id="selection-size" hidden></p>
+      </section>
+      <p class="sidebar-note">提供された航空写真から読み取った外構図です。縮尺と輪郭は概算です。</p>
+    </aside>
+    <section class="stage" aria-label="向陽高校の外構平面図">
+      <svg id="map" xmlns="http://www.w3.org/2000/svg" viewBox="-22 -18 204 161" aria-labelledby="map-title map-description">
+        <title id="map-title">名古屋市立向陽高校の外構平面図</title>
+        <desc id="map-description">西側に運動場とテニスコート、東側に体育館と校舎が並ぶ。ドラッグで移動、スクロールまたはピンチで拡大縮小。図形はクリックやタブキーで選べます。</desc>
+        <defs>
+          <pattern id="solar-grid" width="0.97" height="1.19" patternUnits="userSpaceOnUse">
+            <rect width="0.97" height="1.19" fill="#345565"/>
+            <path d="M0 .59h.97M.485 0v1.19" stroke="#587984" stroke-width=".04"/>
+            <path d="M.97 0H0v1.19" fill="none" stroke="#a5b8bc" stroke-width=".12"/>
+          </pattern>
+          <pattern id="site-grid" width="10" height="10" patternUnits="userSpaceOnUse">
+            <path d="M10 0H0v10" fill="none" stroke="#c0c8bc" stroke-width=".12" opacity=".7"/>
+            <path d="M-0.8 0H.8M0-.8V.8" stroke="#a2ad9f" stroke-width=".18" opacity=".42"/>
+          </pattern>
+          <pattern id="metal-seams" width=".8" height=".8" patternUnits="userSpaceOnUse">
+            <rect width=".8" height=".8" fill="#aebec8"/>
+            <path d="M.4 0v.8" stroke="#8299a7" stroke-width=".08"/>
+          </pattern>
+          <pattern id="asphalt-grain" width="3.5" height="3.5" patternUnits="userSpaceOnUse">
+            <rect width="3.5" height="3.5" fill="#d0d1c7"/>
+            <path d="M.3 .6h.17m2.05 1.72h.22m-.75-1.34h.14M.65 2.96h.24" stroke="#a6afa4" stroke-width=".08"/>
+          </pattern>
+          <pattern id="field-grain" width="5.2" height="4.9" patternUnits="userSpaceOnUse">
+            <rect width="5.2" height="4.9" fill="var(--field)"/>
+            <path d="M.28 .84l.64 .08m1.12 2.8.94-.05M4.8 2.1l-.45 .07M3.1 .4l.47-.04"
+              stroke="#d8ddbc" stroke-width=".16" opacity=".55"/>
+          </pattern>
+        </defs>
+        <rect x="-1000" y="-1000" width="2000" height="2000" fill="#edf0e8"/>
+        <rect x="-1000" y="-1000" width="2000" height="2000" fill="url(#site-grid)"/>
+        <g id="layer-base"></g>
+        <g id="layer-sports"></g>
+        <g id="layer-landscape"></g>
+        <g id="layer-buildings"></g>
+        <g id="layer-labels" aria-hidden="true"></g>
+      </svg>
+      <div class="map-tools" aria-label="地図の操作">
+        <button class="icon-button" id="zoom-in" type="button" title="拡大" aria-label="拡大">+</button>
+        <button class="icon-button" id="zoom-out" type="button" title="縮小" aria-label="縮小">−</button>
+        <button class="icon-button" id="reset-view" type="button" title="全体表示" aria-label="全体表示">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/><circle cx="12" cy="12" r="2"/></svg>
+        </button>
+      </div>
+      <div class="map-orientation" title="航空写真の上方向を基準にした方位" aria-label="写真の上方向">
+        <svg width="19" height="27" viewBox="0 0 19 27" aria-hidden="true"><path d="M9.5 2 16 22l-6.5-4L3 22Z" fill="none" stroke="currentColor" stroke-width="1.25"/><path d="M9.5 2v16L3 22Z" fill="currentColor"/></svg>
+        <span>写真上</span>
+      </div>
+      <div class="map-meta">
+        <span id="scale-label">20 m（概算）</span>
+        <span id="scale-bar" aria-hidden="true"></span>
+      </div>
+      <noscript>平面図の表示にはJavaScriptが必要です。</noscript>
+    </section>
   </main>
-  <dialog id="gate-dialog" aria-label="東門の立体モデル">
-    <canvas id="gate-canvas" tabindex="0" aria-label="東門の立体モデル。ドラッグまたは矢印キーで回転します。"></canvas>
-    <div class="gate-tools icon-tray" role="group" aria-label="立体モデルの操作">
-      <button class="icon-button" id="gate-reset" type="button" aria-label="立体モデルの向きを戻す">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.8 10a7.5 7.5 0 1 1 .8 6m-.8-11v5h5"/></svg>
-      </button>
-      <button class="icon-button" id="gate-close" type="button" aria-label="立体モデルを閉じる">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
-      </button>
-    </div>
-  </dialog>
 </body>
 </html>
