@@ -10,49 +10,71 @@
 </style>
 </head>
 <body>
-<svg id="map" xmlns="http://www.w3.org/2000/svg" viewBox="34 -12 1032 936" role="img" aria-label="向陽高校の航空写真を参考にした概略平面図。測量図ではありません。ドラッグで移動、ピンチまたはスクロールで拡大縮小。">
+<svg id="map" xmlns="http://www.w3.org/2000/svg" viewBox="0 -10 945 865" role="img" aria-label="向陽高校の航空写真を参考にした概略平面図。測量図ではありません。ドラッグで移動、ピンチまたはスクロールで拡大縮小。">
 <title>向陽高校・概略平面配置</title>
-<desc>提供された航空写真を参考にした主要建物の外形と屋根の質感の概略。屋根仕上げの細部は暫定表現。実測座標ではなく、植栽や入口の詳細は含めない。座標は将来の立体化用の暫定ローカル単位。</desc>
+<desc>提供された複数の航空写真を位置合わせし、主要建物の屋根輪郭と運動施設を目視で図形化した外観概略図。測量図ではありません。樹木・元写真・操作パネルは含めません。</desc>
 <!-- The drawing is original vector geometry, not an aerial photograph or photographic texture. -->
 <defs>
-<pattern id="roofMetal" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-9)"><rect width="7" height="7" fill="#c7cdcf"/><path d="M0 0H7" stroke="#b6bfc1" stroke-width=".6"/></pattern>
-<pattern id="solar" width="9" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-9)"><rect width="9" height="6" fill="#354952"/><path d="M0 0H9V6" fill="none" stroke="#81929c" stroke-width=".7"/></pattern>
-<pattern id="fieldGrain" width="32" height="30" patternUnits="userSpaceOnUse"><rect width="32" height="30" fill="#687e78"/><path d="M1 3l8 2m5 9 11 -2M4 23l6 -2m15 4 4 1" stroke="#899a8b" opacity=".26" stroke-width="1.4"/><path d="M8 12l5 3m5 9 5 -2" stroke="#4c625f" opacity=".28" stroke-width="1.2"/></pattern>
-<filter id="roofShadow" x="-8%" y="-8%" width="120%" height="125%"><feDropShadow dx="3" dy="5" stdDeviation="1.8" flood-color="#38423f" flood-opacity=".22"/></filter>
-</defs><g id="site">
-<!-- Original vector sketch traced by eye from the supplied aerial reference; not surveyed geometry. -->
-<polygon id="campus" points="77,146 1017,22 1022,777 124,884" fill="#b9b9b2" stroke="#a2aba5" stroke-width="2"/>
-<polygon id="field" points="90,208 502,143 593,820 124,868" fill="url(#fieldGrain)" stroke="#5b726a" stroke-width="2"/>
-<polygon id="upper-field" points="90,208 502,143 530,340 103,389" fill="#657a70" opacity=".35"/>
-<path d="M103 389L530 340" stroke="#93a5a0" stroke-width="2" opacity=".55" fill="none"/>
-<!-- Large northern roof: distinguish the visible outer ledge and inner roof without inventing heights. -->
-<polygon id="north-large-roof" class="roof" points="553,126 844,82 899,267 582,308"/>
-<polygon id="north-roof-inner" points="627,125 824,95 854,249 657,279" fill="#e9ebea" stroke="#b1b9ba" stroke-width="1.5"/>
-<polygon id="north-wing" class="roof" points="570,359 620,349 614,323 669,315 674,347 779,328 781,303 833,294 840,322 904,312 920,383 583,431"/>
-<polygon id="middle-wing" class="roof" points="599,540 654,529 657,499 710,491 715,519 791,506 790,475 838,469 846,498 955,480 969,548 608,601"/>
-<polygon id="south-wing" class="roof" points="621,698 681,686 680,653 730,645 737,668 891,644 898,657 939,649 951,721 632,770"/>
-<!-- Roof finish study based on visible features in the provided reference; no photographic pixels or surveyed dimensions. -->
-<g id="roof-finishes" stroke-linejoin="round">
-<path d="M634 132L818 104 845 243 663 271Z" fill="#edf0ee" stroke="#d7dedd" stroke-width="1.1"/>
-<path d="M587 375L902 328 910 365 592 412Z" fill="#d4d8d7" stroke="#b7c0c1"/>
-<path d="M682 366L875 336 880 351 687 382Z" fill="url(#solar)" stroke="#586870" stroke-width="1"/>
-<path d="M624 546L946 498 953 533 630 581Z" fill="#eceeeb" stroke="#d0d5d4" stroke-width="1"/>
-<path d="M865 505L891 501 894 521 868 525Z M900 500L927 496 930 516 903 520Z" fill="url(#solar)" stroke="#687982" stroke-width=".8"/>
-<path d="M639 708L933 663 942 712 647 757Z" fill="url(#roofMetal)" stroke="#b4bec0" stroke-width="1"/>
+<pattern id="solar" width="7.5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-9)"><rect width="7.5" height="5" fill="#394b55"/><path d="M0 0H7.5V5" fill="none" stroke="#9cabb1" stroke-width=".55"/></pattern>
+<pattern id="metal" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-9)"><rect width="6" height="6" fill="#aeb9c0"/><path d="M0 0H6" stroke="#95a4ad" stroke-width=".35"/></pattern>
+<pattern id="court" width="13" height="13" patternUnits="userSpaceOnUse"><rect width="13" height="13" fill="#687e79"/><path d="M1 2l2 1m5 4 3 1M3 11l2 -1" fill="none" stroke="#91a29b" opacity=".26" stroke-width="1"/></pattern>
+<pattern id="pavers" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-9)"><rect width="8" height="8" fill="#b6a48b"/><path d="M0 0H8V8" stroke="#9d8d79" stroke-width=".35" fill="none"/></pattern>
+<filter id="roofShadow" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="1.8" dy="2.8" stdDeviation="1.3" flood-color="#343c3a" flood-opacity=".23"/></filter>
+<g id="tennis"><rect width="38" height="85" fill="none" stroke="#e1e1d0" stroke-width="1.2"/><path d="M5.1 0V85M32.9 0V85M0 42.5H38M5.1 19.5H32.9M5.1 65.5H32.9M19 19.5V65.5" fill="none" stroke="#e1e1d0" stroke-width="1.05"/></g>
+</defs>
+<!-- Exterior-only visual study. Nine enlarged reference views aligned with overview by feature matching; vector outlines are manually interpreted, not a survey. -->
+<g id="site">
+<polygon points="27,152 906,12 918,720 84,835" fill="#b1afa5" stroke="#929b91" stroke-width="1.4"/>
+<polygon points="33,183 431,119 535,775 85,826" fill="#647a75" stroke="#82958c" stroke-width="1.2"/>
+<polygon points="38,198 426,141 449,330 53,380" fill="url(#court)" stroke="#95aaa0" stroke-width="1.2"/>
+<g transform="translate(54 229) rotate(-9) scale(1.34 1.34)">
+<use href="#tennis" x="0"/><use href="#tennis" x="48"/><use href="#tennis" x="96"/><use href="#tennis" x="144"/><use href="#tennis" x="192"/>
 </g>
-<!-- Courtyards and visible covered links, represented only as broad exterior shapes. -->
-<polygon id="court-north" class="yard" points="664,424 820,401 836,469 790,476 792,505 714,518 710,490 659,498"/>
-<polygon id="court-south" class="yard" points="674,594 849,570 860,646 735,666 730,644 680,652"/>
-<polygon class="joint" points="632,424 648,422 661,531 645,534"/>
-<polygon class="joint" points="820,396 837,393 855,499 839,501"/>
-<polygon class="joint" points="658,594 676,591 687,694 671,697"/>
-<polygon class="joint" points="850,567 866,565 881,657 865,661"/>
+<polygon points="53,381 449,332 526,748 502,779 85,818" fill="#697c75" stroke="#91a49b" stroke-width="1.4"/>
+<path d="M54 379L446 325" stroke="#a5b4aa" stroke-width="3.5"/>
+<polygon points="54,385 75,381 79,440 59,445" fill="#c4b599"/>
+<path d="M94 805L490 755M90 797L486 747" stroke="#9eafa3" opacity=".65" fill="none" stroke-width=".8"/>
+<g fill="#7b807b" stroke="#b5b6ac" stroke-width="1">
+<polygon points="39,167 117,154 123,177 43,190"/><polygon points="152,146 231,133 236,155 157,170"/><polygon points="254,130 335,117 340,139 257,153"/><polygon points="353,115 408,107 413,130 357,140"/>
+</g>
+<!-- Visible exterior masses and roof surfaces only. -->
+<g id="gym">
+<polygon class="roof" points="478,122 749,78 798,252 510,295"/>
+<polygon points="480,125 535,116 567,280 512,290" fill="url(#metal)" stroke="#b4bdc0"/>
+<polygon points="536,114 749,80 782,239 564,276" fill="#f3f2ee" stroke="#c8cdce"/>
+<polygon points="557,131 730,104 757,216 578,246" fill="#dce1e3" stroke="#c0c7cb"/>
+<polygon points="498,96 736,58 742,77 504,116" fill="#8c6559" stroke="#b5a094" stroke-width="1.2"/>
+</g>
+<g id="north-roof">
+<polygon class="roof" points="496,344 553,334 548,303 590,295 594,321 692,304 696,283 742,275 750,300 810,290 822,354 508,405"/>
+<polygon points="599,307 688,292 693,317 604,331" fill="#aeb7bc" stroke="#89969e"/>
+<polygon points="514,352 558,345 565,372 520,379" fill="url(#solar)" stroke="#75858c"/>
+<polygon points="598,340 796,309 802,337 604,370" fill="url(#solar)" stroke="#75858c"/>
+</g>
+<g id="middle-roof">
+<polygon class="roof" points="521,509 578,499 574,472 625,464 629,489 699,477 695,450 747,441 753,466 862,451 874,518 535,578"/>
+<polygon points="773,484 801,479 807,503 778,509" fill="url(#solar)" stroke="#74868e"/>
+<polygon points="815,476 843,471 849,496 821,501" fill="url(#solar)" stroke="#74868e"/>
+<path d="M535 560L869 507" stroke="#c1c8ca" stroke-width="1" fill="none"/>
+</g>
+<g id="south-roof">
+<polygon class="roof" points="544,661 602,651 596,620 646,611 651,636 786,613 783,603 815,597 820,610 841,607 858,675 557,725"/>
+<polygon points="551,663 839,616 852,674 561,717" fill="url(#metal)" stroke="#97a5ad"/>
+<path d="M567 703L851 656" fill="none" stroke="#d4dbdc" stroke-width="1.6"/>
+</g>
+<!-- Broad courtyard finishes and non-photographic surface color; vegetation objects omitted. -->
+<g id="courtyard-finishes">
+<polygon points="575,404 729,380 742,432 629,461 585,468" fill="#a68b7e"/>
+<path d="M597 440L717 413M614 434L631 449M647 431L669 447M680 424L695 405" stroke="#c4baaa" stroke-width="3" fill="none" opacity=".8"/>
+<polygon points="600,578 759,551 776,608 652,630 611,632" fill="#a9aa87"/>
+</g>
+<!-- No access or circulation details, labels or photo pixels are included. -->
 </g>
 </svg>
 <script>
 (() => {
 const svg=document.getElementById('map');
-const home={x:34,y:-12,w:1032,h:936};let v={...home};
+const home={x:0,y:-10,w:945,h:865};let v={...home};
 const pts=new Map();
 function apply(){svg.setAttribute('viewBox', [v.x,v.y,v.w,v.h].join(' '))}
 function point(x,y){const p=svg.createSVGPoint();p.x=x;p.y=y;return p.matrixTransform(svg.getScreenCTM().inverse())}
