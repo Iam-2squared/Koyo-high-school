@@ -2,100 +2,46 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>KOYO 3D — 西門</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e8e9e5">
+<title>向陽高校 — 配置図</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#e6edf0;color:#24333a;font:14px system-ui,sans-serif}#stage{position:absolute;inset:0}canvas{display:block;width:100%;height:100%;touch-action:none}.header{position:absolute;top:max(16px,env(safe-area-inset-top));left:16px;pointer-events:none;background:rgba(255,255,255,.94);border:1px solid #d4dde0;border-radius:12px;padding:15px 19px;box-shadow:0 4px 18px #263c4812}.eyebrow{font-size:11px;letter-spacing:.18em;font-weight:750;color:#56727e}h1{font-size:22px;margin:5px 0 4px}p{margin:5px 0;color:#5c6c72;font-size:12px}.controls{position:absolute;bottom:max(18px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;gap:6px;background:#ffffffed;padding:6px;border:1px solid #d4dde0;border-radius:12px;white-space:nowrap;box-shadow:0 4px 18px #263c4812}button{border:0;background:#eaf0f2;color:#26333a;padding:12px 16px;border-radius:8px;font:inherit;font-weight:600;cursor:pointer;min-height:44px}button:hover{background:#dbe6e9}button:focus-visible{outline:2px solid #346b9c}.notice{position:absolute;right:16px;bottom:max(88px,calc(env(safe-area-inset-bottom) + 70px));font-size:11px;background:#ffffffde;border-radius:7px;padding:7px 10px;color:#53636c;pointer-events:none}.error{position:absolute;inset:0;display:grid;place-items:center;padding:20px;text-align:center}.error[hidden]{display:none}@media(max-width:420px){.header{padding:11px 14px}h1{font-size:19px}button{padding:10px 12px}.notice{right:10px}}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#e8e9e5}#map{display:block;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}#map:active{cursor:grabbing}svg polygon,svg path{stroke-linejoin:round;stroke-linecap:round}.roof{fill:#f5f4ef;stroke:#909b9f;stroke-width:1.5}.joint{fill:#bacbd3;stroke:#9ba9ae;stroke-width:1}.yard{fill:#a7b69c;stroke:#889a81;stroke-width:1}
 </style>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
 <body>
-<div id="stage"></div>
-<div class="header"><div class="eyebrow">KOYO HIGH SCHOOL · 3D STUDY</div><h1>西門｜外観モデル</h1><p>外観改訂 02 · 独立した材質</p></div>
-<div class="notice">写真照合済み・寸法未計測</div>
-<div class="controls" aria-label="視点操作"><button id="front">正面</button><button id="orbit">斜め</button><button id="reset">初期視点</button></div>
-<div id="error" class="error" hidden>3D表示を開始できません。WebGL対応ブラウザで再読み込みしてください。</div>
-<script type="module">
-import * as THREE from 'three';
-import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-const stage=document.querySelector('#stage');
-const error=document.querySelector('#error');
-let renderer;
-try { renderer=new THREE.WebGLRenderer({antialias:true}); } catch(e){error.hidden=false;throw e;}
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));
-renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
-stage.append(renderer.domElement);
-const scene=new THREE.Scene();scene.background=new THREE.Color(0xe5edf2);
-const camera=new THREE.PerspectiveCamera(38,1,.1,150);
-const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.08;controls.minDistance=7;controls.maxDistance=42;controls.maxPolarAngle=Math.PI*.48;controls.enablePan=true;
-const sun=new THREE.DirectionalLight(0xfff0da,3.0);sun.position.set(-9,17,12);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-17,right:17,top:17,bottom:-17,near:1,far:55});sun.shadow.normalBias=.035;scene.add(sun,new THREE.HemisphereLight(0xeaf5ff,0x8f8a79,2.25));
-const model=new THREE.Group();scene.add(model);
-const mat=(color,roughness=.9,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
-const cube=new THREE.BoxGeometry(1,1,1);
-const leafGeometry=new THREE.IcosahedronGeometry(1,1);
-let seed=9284;
-function rnd(){seed=(1664525*seed+1013904223)>>>0;return seed/4294967296}
-function grit(color,amount=20){
- const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d'),im=g.createImageData(256,256);const col=new THREE.Color(color);
- for(let i=0;i<im.data.length;i+=4){let n=(rnd()-.5)*amount;im.data[i]=Math.max(0,Math.min(255,255*Math.pow(col.r,1/2.2)+n));im.data[i+1]=Math.max(0,Math.min(255,255*Math.pow(col.g,1/2.2)+n));im.data[i+2]=Math.max(0,Math.min(255,255*Math.pow(col.b,1/2.2)+n));im.data[i+3]=255}
- g.putImageData(im,0,0);let tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.repeat.set(3,2);return tex
-}
-const plaster=mat(0xffffff);plaster.map=grit(0xdedfd9,65);
-const curb=mat(0xffffff);curb.map=grit(0xd7d8d2,24);
-const foundation=mat(0x92948a),blue=mat(0x4a7e9d,.75,.15),rail=mat(0xd6d9cf,.65,.15),stone=mat(0x252b2b,.65),monument=mat(0x6e625d,.95),soil=mat(0x545746),bark=mat(0x51463b),asphalt=mat(0xffffff);asphalt.map=grit(0x535653,35);
-const paving=mat(0xffffff);paving.map=grit(0xa48e7b,21);
-function box(name,x,y,z,w,h,d,m,group=model){const o=new THREE.Mesh(cube,m);o.name=name;o.position.set(x,y,z);o.scale.set(w,h,d);o.castShadow=true;o.receiveShadow=true;group.add(o);return o}
-function segment(name,a,b,r1,r2,m){const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),v=B.clone().sub(A);const o=new THREE.Mesh(new THREE.CylinderGeometry(r2,r1,v.length(),7),m);o.name=name;o.position.copy(A).add(B).multiplyScalar(.5);o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),v.normalize());o.castShadow=true;model.add(o);return o}
-const greens=[0x2d4932,0x3b5739,0x4e6940,0x60764a,0x7d8250,0x314e39,0x557168],leafMat=mat(0xffffff,1);
-const leaves=[];
-function leafCluster(x,y,z,rx,ry,rz,count,palette,leafSize){for(let j=0;j<count;j++){let a=rnd()*Math.PI*2,u=rnd()*2-1,r=Math.cbrt(rnd()),q=Math.sqrt(1-u*u);let s=leafSize*(.65+rnd()*.85);leaves.push([x+Math.cos(a)*q*r*rx,y+u*r*ry,z+Math.sin(a)*q*r*rz,s,palette[Math.floor(rnd()*palette.length)]])}}
-function hedge(x0,x1,z,y,depth){for(let x=x0;x<x1;x+=.29)leafCluster(x,y+(rnd()-.5)*.12,z,.35,.32,depth,28,greens,.13)}
-function tree(x,z,h,autumn){const pal=autumn?[0x773d2a,0x934f2d,0x9e6335,0x665035,0x8c5438]:greens;const top=[x+.12,h*.68,z];segment('tree trunk',[x,0,z],top,.14,.065,bark);for(let k=0;k<9;k++){let a=k*2.399,dy=h*(.63+rnd()*.32),p=[x+Math.cos(a)*h*.34,dy,z+Math.sin(a)*h*.28];segment('branch',[x,h*(.40+rnd()*.22),z],p,.055,.012,bark);for(let j=0;j<4;j++){let t=a+(j-1.5)*.5,tip=[p[0]+Math.cos(t)*h*.12,p[1]+h*(.06+rnd()*.1),p[2]+Math.sin(t)*h*.12];segment('twig',p,tip,.018,.004,bark);leafCluster(...tip,h*.15,h*.13,h*.14,autumn?34:60,pal,h*.028)}}}
-// Photo references 9284, 9285, 9287: asymmetric exterior composition.
-// Dimensions are illustrative ratios, not a measured site plan.
-box('ground',0,-.17,0,23,.3,14,foundation);
-box('asphalt background',0,.012,-3.0,23,.065,7.4,asphalt);
-box('street',0,.013,5.3,23,.065,3.4,asphalt);
-box('paved apron',0,.045,2.25,23,.085,3.95,foundation);
-const tiles=new THREE.InstancedMesh(cube,paving,76*13);const dummy=new THREE.Object3D();
-let t=0;for(let j=0;j<13;j++)for(let i=0;i<76;i++){dummy.position.set(-11.25+i*.30,.093,.42+j*.30);dummy.scale.set(.293,.025,.293);dummy.updateMatrix();tiles.setMatrixAt(t++,dummy.matrix);let n=.87+rnd()*.17;tiles.setColorAt(t-1,new THREE.Color().setRGB(n,n,n));}tiles.receiveShadow=true;model.add(tiles);
-box('street curb',0,.10,4.37,23,.15,.28,foundation);
-// Right: textured white wall behind a broad planted foreground, not a thin border.
-box('right planter soil',5.85,.09,-1.1,9.0,.16,3.15,soil);
-box('right planter front white edge',5.85,.17,.51,9.15,.32,.22,curb);
-box('right planter side edge',10.36,.17,-1.0,.22,.32,3.23,curb);
-box('right wall concrete base',4.75,.36,-1.75,6.9,.52,.42,foundation);
-box('right roughcast name wall',4.75,1.05,-1.75,6.9,1.17,.40,plaster);
-box('right wall upright',1.24,.84,-1.75,.24,1.68,.49,plaster);
-box('plaque',2.22,1.18,-1.526,1.12,.63,.035,stone);
-const label=document.createElement('canvas');label.width=512;label.height=288;
-const ctx=label.getContext('2d');ctx.fillStyle='#242a29';ctx.fillRect(0,0,512,288);ctx.strokeStyle='#c6c9bc';ctx.lineWidth=5;ctx.strokeRect(10,10,492,268);ctx.textAlign='center';ctx.fillStyle='#e4e2d6';ctx.font='32px serif';ctx.fillText('名古屋市立',256,105);ctx.font='bold 53px serif';ctx.fillText('向陽高等学校',256,184);
-const labelTex=new THREE.CanvasTexture(label);labelTex.colorSpace=THREE.SRGBColorSpace;
-const plaque=new THREE.Mesh(new THREE.PlaneGeometry(1.09,.60),new THREE.MeshStandardMaterial({map:labelTex,roughness:.7}));plaque.position.set(2.22,1.18,-1.505);model.add(plaque);
-box('memorial pedestal',6.6,.19,-.3,1.25,.36,.8,foundation);
-box('memorial stone',6.6,.58,-.3,.94,.67,.32,monument);
-// Left: recessed blue panel and white surround; hedge behind white loop-pattern rail.
-box('left planter soil',-6.35,.09,-1.3,7.4,.16,2.75,soil);
-box('left curb',-6.35,.19,.13,7.55,.37,.20,curb);
-box('left roughcast wall',-6.55,.98,-2.05,6.85,1.55,.38,plaster);
-box('blue panel surround side A',-2.70,1.03,-1.10,.32,2.06,.54,plaster);
-box('blue panel surround side B',-1.33,1.03,-1.10,.32,2.06,.54,plaster);
-box('blue panel surround top',-2.015,2.0,-1.10,1.69,.26,.66,plaster);
-box('recessed blue panel',-2.015,.99,-1.22,1.03,1.79,.12,blue);
-box('white railing upper',-6.6,.99,.02,6.9,.05,.07,rail);
-box('white railing lower',-6.6,.38,.02,6.9,.05,.07,rail);
-for(let i=0;i<36;i++){let x=-10.0+i*.19;const pts=[];for(let j=0;j<=24;j++){let a=j/24*2*Math.PI;pts.push(new THREE.Vector3(x+Math.cos(a)*.065,.68+Math.sin(a)*.285,.02))}const curve=new THREE.CatmullRomCurve3(pts);let mesh=new THREE.Mesh(new THREE.TubeGeometry(curve,24,.014,5,false),rail);mesh.castShadow=true;model.add(mesh)}
-hedge(-9.8,-3.35,-.55,.63,.43);
-for(let i=0;i<12;i++){let x=1.65+i*.72;leafCluster(x,.18,-.18,.48,.19,.38,36,[0x496459,0x6a8073,0x7c8980],.11)}
-for(let i=0;i<7;i++){let x=3.3+i*.92;segment('shrub stem',[x,.1,-.95],[x,.95,-.95],.021,.008,bark);leafCluster(x,.79,-.95,.27,.59,.30,55,[0x4e6036,0x637345,0x82834a],.10)}
-hedge(1.9,9.7,-2.5,.65,.4);
-tree(3.2,-3.6,4.8,true);tree(6.1,-4.25,4.7,false);tree(-6.3,-3.0,3.7,false);tree(-8.3,-3.5,3.5,true);
-const inst=new THREE.InstancedMesh(leafGeometry,leafMat,leaves.length);const tmp=new THREE.Object3D();leaves.forEach((l,i)=>{tmp.position.set(l[0],l[1],l[2]);tmp.rotation.set(rnd()*3,rnd()*3,rnd()*3);tmp.scale.set(l[3],l[3]*.66,l[3]*.86);tmp.updateMatrix();inst.setMatrixAt(i,tmp.matrix);inst.setColorAt(i,new THREE.Color(l[4]));});inst.castShadow=true;inst.receiveShadow=true;model.add(inst);
-function view(x,y,z){camera.position.set(x,y,z);controls.target.set(0,.75,0);controls.update();}
-view(8,5.5,21);document.querySelector('#front').onclick=()=>view(0,3.5,22);document.querySelector('#orbit').onclick=()=>view(-9,5.5,21);document.querySelector('#reset').onclick=()=>view(8,5.5,21);
-function resize(){const w=stage.clientWidth,h=stage.clientHeight;camera.aspect=w/Math.max(1,h);camera.updateProjectionMatrix();renderer.setSize(w,h,false);}
-new ResizeObserver(resize).observe(stage);resize();renderer.setAnimationLoop(()=>{controls.update();renderer.render(scene,camera);});
+<svg id="map" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 650" role="img" aria-label="向陽高校の航空写真を参考にした概略平面図。測量図ではありません。ドラッグで移動、ピンチまたはスクロールで拡大縮小。">
+<title>向陽高校・概略平面配置</title>
+<desc>航空写真から目視で簡略化した敷地と主要建物の外形。実測座標ではなく、植栽や入口の詳細は含めない。座標は将来の立体化用の暫定ローカル単位。</desc>
+<!-- The drawing is original vector geometry, not an aerial photograph or photographic texture. -->
+<g id="site" transform="translate(18 -480)">
+<polygon id="campus" points="57,606 658,501 681,996 80,1062" fill="#d5d5cd" stroke="#a1a9a4" stroke-width="1.8"/>
+<polygon id="field" points="63,615 351,565 402,1032 83,1054" fill="#899d85" stroke="#71876d" stroke-width="1.5"/>
+<polygon id="upper-field" points="65,616 350,568 365,713 74,749" fill="#81977d" opacity=".68"/>
+<path d="M74 749 L365 713" stroke="#a9b9a2" stroke-width="1.6" fill="none"/>
+<polygon id="north-large-roof" class="roof" points="379,568 553,538 589,651 409,681"/>
+<polygon class="roof" points="396,571 541,546 568,642 424,666" fill="#e8ebeb"/>
+<polygon id="north-wing" class="roof" points="395,711 439,704 436,692 514,679 517,690 595,677 610,738 417,771"/>
+<polygon id="middle-wing" class="roof" points="399,837 441,830 440,818 482,811 486,824 535,815 532,801 569,795 573,810 635,800 647,850 414,888"/>
+<polygon id="south-wing" class="roof" points="414,942 466,933 463,919 497,915 501,925 537,920 535,909 569,905 573,916 622,908 634,968 422,1001"/>
+<polygon id="court-north" class="yard" points="431,775 551,753 555,801 439,820"/>
+<polygon id="court-south" class="yard" points="445,887 566,865 574,909 454,934"/>
+<path d="M431 771L441 831 M553 746L567 813 M444 880L453 939 M569 863L579 919" fill="none" stroke="#b9cad0" stroke-width="8"/>
+</g>
+</svg>
+<script>
+(() => {
+const svg=document.getElementById('map');
+const home={x:0,y:0,w:720,h:650};let v={...home};
+const pts=new Map();
+function apply(){svg.setAttribute('viewBox', [v.x,v.y,v.w,v.h].join(' '))}
+function point(x,y){const p=svg.createSVGPoint();p.x=x;p.y=y;return p.matrixTransform(svg.getScreenCTM().inverse())}
+function zoom(x,y,f){const a=point(x,y);const next=Math.max(150,Math.min(1800,v.w*f));f=next/v.w;v.x=a.x+(v.x-a.x)*f;v.y=a.y+(v.y-a.y)*f;v.w*=f;v.h*=f;apply()}
+svg.addEventListener('wheel',e=>{e.preventDefault();zoom(e.clientX,e.clientY,Math.exp(e.deltaY*.0015))},{passive:false});
+svg.addEventListener('pointerdown',e=>{if(e.button!==0)return;svg.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY})});
+svg.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const old=[...pts.values()];const now={x:e.clientX,y:e.clientY};pts.set(e.pointerId,now);const cur=[...pts.values()];if(old.length===1){const a=point(old[0].x,old[0].y),b=point(cur[0].x,cur[0].y);v.x+=a.x-b.x;v.y+=a.y-b.y;apply()}else if(old.length===2){const a={x:(old[0].x+old[1].x)/2,y:(old[0].y+old[1].y)/2},b={x:(cur[0].x+cur[1].x)/2,y:(cur[0].y+cur[1].y)/2};const d0=Math.hypot(old[0].x-old[1].x,old[0].y-old[1].y),d1=Math.hypot(cur[0].x-cur[1].x,cur[0].y-cur[1].y);if(d0>1&&d1>1){zoom(a.x,a.y,d0/d1);const p=point(a.x,a.y),q=point(b.x,b.y);v.x+=p.x-q.x;v.y+=p.y-q.y;apply()}}});
+for(const ev of ['pointerup','pointercancel','lostpointercapture'])svg.addEventListener(ev,e=>pts.delete(e.pointerId));
+})();
 </script>
 </body>
 </html>
